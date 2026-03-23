@@ -1,0 +1,1293 @@
+Practical No. 2
+Aim :- Program Activities & Fragemnts. Activity Life Cycle, Activity Methods, Multiple Activities,
+Fragments.
+A) Activity Method
+B) Activity Life Cycle
+package com.example.firstapp
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.widget.Toast
+class MainActivity : AppCompatActivity() {
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+setContentView(R.layout.activity_main)
+val toast = Toast.makeText(applicationContext, "onCreate Called",Toast.LENGTH_LONG).show()
+}
+override fun onStart() {
+1 super.onStart()
+val toast = Toast.makeText(applicationContext, "onStart Called", Toast.LENGTH_LONG).show()
+}
+override fun onRestart() {
+super.onRestart()
+val toast = Toast.makeText(applicationContext, "onRestartCalled",Toast.LENGTH_LONG).show()
+}
+override fun onPause() {
+super.onPause()
+val toast = Toast.makeText(applicationContext, "onPause Called", Toast.LENGTH_LONG).show()
+}
+override fun onResume() {
+super.onResume()
+val toast = Toast.makeText(applicationContext,"onResumeCalled",Toast.LENGTH_LONG).show()
+}
+override fun onStop() {
+super.onStop()
+val toast = Toast.makeText(applicationContext, "onStop Called", Toast.LENGTH_LONG).show()
+}
+override fun onDestroy() {
+super.onDestroy()
+val toast = Toast.makeText(applicationContext,"onDestroyCalled",Toast.LENGTH_LONG).show()
+}
+}
+2 3 C) Activity Fragments
+Step 1 : Go to File → New→ New Project → select Empty activity → Next → Set Name for your project as
+FragmentsDemo and click on Finish
+➢ add following code in activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+tools:context=".MainActivity">
+<androidx.fragment.app.FragmentContainerView
+android:layout_width="match_parent"
+android:layout_height="600dp"
+android:id="@+id/fragcv" />
+<Button
+android:layout_width="150dp"
+android:layout_height="60dp"
+android:id="@+id/btnfrag1"
+android:layout_alignParentBottom="true"
+android:layout_marginBottom="50dp"
+android:backgroundTint="@color/black"
+android:layout_marginStart="30dp"
+android:text="Fragment 1" />
+<Button
+android:id="@+id/btnfrag2"
+android:layout_width="150dp"
+android:layout_height="60dp"
+android:layout_alignParentBottom="true"
+android:layout_alignParentRight="true"
+4 android:layout_marginBottom="50dp"
+android:backgroundTint="@color/black"
+android:layout_marginEnd="30dp"
+android:text="Fragment 2" />
+</RelativeLayout>
+Step 2 :Add following lines in build.girdle file
+Step 3 :Add two Fragments
+app → res → layout → right click →New → layout resource file → set name as fragment1 and root
+element as RelativeLayout →OK
+➢ add following code to fragment1.xml file
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="#ED6C25"
+tools:context=".fragment1">
+<TextView
+android:id="@+id/txt1"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_centerInParent="true"
+android:fontFamily="monospace"
+android:text="Fragment 1"
+android:textColor="@color/black"
+android:textSize="34sp"
+5 android:textStyle="bold" />
+</RelativeLayout>
+app → res → layout → right click →New → layout resource file → set name as fragment2 and root
+element as RelativeLayout →OK
+➢ add following code to fragment2.xml file
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="#139E91"
+tools:context=".fragment2">
+<TextView
+android:id="@+id/txt2"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_centerInParent="true"
+android:fontFamily="monospace"
+android:text="Fragment 2"ment1.kt
+android:textColor="@color/black"
+android:textSize="34sp"
+android:textStyle="bold" />
+</RelativeLayout>
+Step 4 :Add two class files for fragments
+6 Step 5 :Add following code in MainActivity.kt
+package com.example.fragmentdemo
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.LayoutInflater
+import androidx.fragment.app.Fragment
+import com.example.fragmentdemo.databinding.ActivityMainBinding
+class MainActivity : AppCompatActivity() {
+lateinit var binding : ActivityMainBinding
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+binding = ActivityMainBinding.inflate(layoutInflater)
+setContentView(binding.root)
+7 binding.btnfrag1.setOnClickListener {
+replaceFragment(fragment1())
+}
+binding.btnfrag2.setOnClickListener {
+replaceFragment(fragment2())
+}
+}
+private fun replaceFragment(fragmnet : Fragment) {
+val fragmentManager = supportFragmentManager
+val fragmentTransaction = fragmentManager.beginTransaction()
+fragmentTransaction.replace(R.id.fragcv,fragmnet)
+fragmentTransaction.commit()
+}
+}
+→ When you click on Fragment 1 button , fragment1 will be displayed .
+And when you click on Fragment 2 Button , fragment2 will be displayed in same activity.
+8 D) Multiple Activities
+To add new Activities in Existing Project
+File → New → Activity → Empty Activity → Give Activity Name → Finish
+→Now in Main Activity , Drag two Textview , two buttons, design it as required.
+9 10 →MainActivity.kt Code
+class MainActivity : AppCompatActivity() {
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+setContentView(R.layout.activity_main)
+val act2 = findViewById<Button>(R.id.button)
+act2.setOnClickListener {
+val intent= Intent(this,SecondActivity::class.java)
+startActivity(intent)
+}
+11 val act3=findViewById<Button>(R.id.button2)
+act3.setOnClickListener {
+val intent=Intent(this,ThirdActivity::class.java)
+startActivity(intent)
+}
+}
+→SecondActivity.kt Code
+class SecondActivity : AppCompatActivity() {
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+setContentView(R.layout.activity_second)
+val act1 = findViewById<Button>(R.id.act2but1)
+act1.setOnClickListener {
+val intent= Intent(this,MainActivity::class.java)
+startActivity(intent)
+}
+}
+}
+→ThirdActivity.kt Code
+class ThirdActivity : AppCompatActivity() {
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+setContentView(R.layout.activity_third)
+val act1 = findViewById<Button>(R.id.act3but1)
+act1.setOnClickListener {
+val intent= Intent(this,MainActivity::class.java)
+startActivity(intent)
+}
+}
+}
+12 13 Practical No. 3
+Aim :- Create New Project to implement Alert Dialog Box
+Go to File → New→ New Project → select Empty activity → Next → Set Name for your
+project as DialogDemo and click on Finish
+Step 1 : Add following code in activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+tools:context=".MainActivity">
+<TextView
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:gravity="center_horizontal"
+android:layout_marginTop="180dp"
+android:text="Press the Back Button of your Phone "
+android:textSize="30dp"
+android:textStyle="bold"/>
+</RelativeLayout>
+Step 3 : Add following code MainActivity.kt file
+package com.example.dialogdemo
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import androidx.appcompat.app.AlertDialog
+class MainActivity : AppCompatActivity() {
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+14 setContentView(R.layout.activity_main)
+}
+override fun onBackPressed() {
+val builder = AlertDialog.Builder(this)
+builder.setMessage("Do you want to exit?")
+builder.setTitle("Alert !")
+builder.setIcon(android.R.drawable.ic_dialog_alert)
+builder.setCancelable(false)
+builder.setPositiveButton("Yes"){
+dialog,which -> finish()
+}
+builder.setNegativeButton("No"){
+dialog,which -> dialog.cancel()
+}
+val alertDialog = builder.create()
+alertDialog.show()
+}
+}
+15 16 Practical No. 4
+Aim :- Programs related to different Layouts. Constraint, Linear & Relative.
+1) Linear Layout
+a) Vertical Orientation
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical"
+android:gravity="center">
+<Button
+android:id="@+id/btn1"
+android:layout_width="@dimen/btnwidth"
+android:layout_height="wrap_content"
+android:text="Start Service"
+android:backgroundTint="@color/teal_700"/>
+<Button
+android:id="@+id/btn2"
+android:layout_width="@dimen/btnwidth"
+android:layout_height="wrap_content"
+android:text="Pause Service" />
+<Button
+android:id="@+id/btn3"
+android:layout_width="@dimen/btnwidth"
+17 android:layout_height="wrap_content"
+android:text="Stop Service"
+android:backgroundTint="@color/black"/>
+</LinearLayout>
+b) Horizontal Orientation
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="horizontal"
+android:weightSum="3">
+<Button
+android:id="@+id/btn1"
+android:layout_height="match_parent"
+android:layout_width="wrap_content"
+android:backgroundTint="@color/red"
+android:layout_weight="1"
+android:layout_margin="10dp"
+android:text="RED"
+android:gravity="top|center"
+android:textSize="@dimen/btnfontsize">
+</Button>
+<Button
+android:id="@+id/btn2"
+18 android:layout_height="match_parent"
+android:layout_width="wrap_content"
+android:backgroundTint="@color/green"
+android:layout_weight="1"
+android:layout_margin="10dp"
+android:text="green"
+android:gravity="center"
+android:textSize="@dimen/btnfontsize">
+</Button>
+<Button
+android:id="@+id/btn3"
+android:layout_height="match_parent"
+android:layout_width="wrap_content"
+android:backgroundTint="@color/blue"
+android:layout_weight="1"
+android:layout_margin="10dp"
+android:text="blue"
+android:gravity="bottom|center"
+android:textSize="@dimen/btnfontsize"
+tools:ignore="VisualLintButtonSize">
+</Button>
+</LinearLayout>
+19 20 2) Relative Layout
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/resauto"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="@drawable/bg2">
+<TextView
+android:id="@+id/txt1"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Welcome to Login Screen"
+android:layout_above="@id/edtuname"
+android:layout_marginLeft="30dp"
+android:layout_marginBottom="50dp"
+21 android:textColor="@color/white"
+android:textSize="@dimen/heading"/>
+<EditText
+android:id="@+id/edtuname"
+android:layout_width="200dp"
+android:layout_height="wrap_content"
+android:hint="Username"
+android:textSize="24sp"
+android:textColorHint="@color/black"
+android:layout_marginLeft="70dp"
+android:layout_above="@id/edtpasswd"/>
+<EditText
+android:id="@+id/edtpasswd"
+android:layout_width="200dp"
+android:layout_height="wrap_content"
+android:hint="Password"
+android:textSize="24sp"
+android:layout_above="@id/btnsubmit"
+android:layout_marginLeft="70dp"
+android:textColorHint="@color/black"/>
+<Button
+android:id="@+id/btnsubmit"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Submit"
+android:padding="10dp"
+android:layout_marginLeft="20dp"
+22 android:layout_alignTop="@id/btncancel"
+android:backgroundTint="#FF13227A"
+android:textColor="@color/white"
+android:textSize="@dimen/btnfontsize"/>
+<Button
+android:id="@+id/btncancel"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Cancel"
+android:padding="10dp"
+android:layout_centerInParent="true"
+android:backgroundTint="#FF13227A"
+android:textColor="@color/white"
+android:textSize="@dimen/btnfontsize"/>
+</RelativeLayout>
+23 24 Practical No. 5
+Aim :- Registration form using UI Controls EditText, TextView & Button.
+Step 1 : Go to File → New→ New Project → select Empty activity → Next → Set Name for your
+project as UI_components and click on Finish
+➢ activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/resauto"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="@drawable/screen3"
+android:orientation="vertical"
+tools:context=".Register">
+<TextView
+android:id="@+id/txtv1"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="10dp"
+android:text="Registration Form"
+android:textAlignment="center"
+android:textColor="#071873"
+android:textSize="34sp"
+android:textStyle="bold" />
+<EditText
+android:id="@+id/txtname"
+android:layout_width="300dp"
+25 android:layout_height="wrap_content"
+android:hint="Enter your name"
+android:textSize="24sp"
+android:layout_marginTop="80dp"
+android:ems="10"
+android:padding="15dp"
+android:textColor="@color/black"/>
+<RadioGroup
+android:id="@+id/rdgender"
+android:layout_width="wrap_content"
+android:orientation="horizontal"
+android:padding="15dp"
+android:layout_height="wrap_content" >
+<RadioButton
+android:id="@+id/rdmale"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Male"
+android:textSize="24sp"
+android:layout_weight="1"/>
+<RadioButton
+android:id="@+id/rdfemale"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Female"
+android:textSize="24sp"
+android:layout_weight="1"/>
+</RadioGroup>
+<LinearLayout
+26 android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="horizontal"
+android:padding="10dp">
+<CheckBox
+android:id="@+id/chkeng"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_weight="1"
+android:textSize="24sp"
+android:text="English" />
+<CheckBox
+android:id="@+id/chkmarathi"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_weight="1"
+android:textSize="24sp"
+android:text="Marathi" />
+<CheckBox
+android:id="@+id/chkhindi"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_weight="1"
+android:textSize="24sp"
+android:text="Hindi" />
+</LinearLayout>
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+27 android:orientation="horizontal"
+android:padding="15dp">
+<TextView
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Select Course:"
+android:textColor="@color/black"
+android:textSize="24sp"/>
+<Spinner
+android:id="@+id/spncourse"
+android:layout_width="wrap_content"
+android:layout_height="48dp"
+android:textSize="28sp"
+android:layout_weight="1" />
+</LinearLayout>
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="horizontal">
+<Button
+android:id="@+id/btnsubmit"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:textSize="24sp"
+android:backgroundTint="#071873"
+android:layout_marginLeft="25dp"
+android:text="Submit" />
+<Button
+android:id="@+id/btncancel"
+28 android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:textSize="24sp"
+android:backgroundTint="#071873"
+android:layout_marginLeft="40dp"
+android:text="Cancel" />
+</LinearLayout>
+<TextView
+android:id="@+id/txtop"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginTop="20dp"
+android:textColor="@color/black"
+android:textSize="22sp"/>
+</LinearLayout>
+Add following code in MainActivity.kt file
+package com.example.ui_components
+import android.content.Intent
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.View
+import android.widget.*
+class Register : AppCompatActivity() {
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+setContentView(R.layout.activity_register)
+val cancel = findViewById<Button>(R.id.btncancel)
+val submit = findViewById<Button>(R.id.btnsubmit)
+29 val nm= findViewById<EditText>(R.id.txtname)
+val rdgen = findViewById<RadioGroup>(R.id.rdgender)
+val chkeng = findViewById<CheckBox>(R.id.chkeng)
+val chkmar = findViewById<CheckBox>(R.id.chkmarathi)
+val chkhin = findViewById<CheckBox>(R.id.chkhindi)
+val data = findViewById<TextView>(R.id.txtop)
+val course =resources.getStringArray(R.array.course)
+val mycourse = findViewById<Spinner>(R.id.spncourse)
+val arrayadapter =
+ArrayAdapter<String>(this,android.R.layout.simple_dropdown_item_1line,course)
+mycourse.adapter = arrayadapter
+var selcourse =""
+mycourse.onItemSelectedListener=object:AdapterView.OnItemSelectedListener{
+override fun onItemSelected(
+parent: AdapterView<*>?,
+view: View?,
+position: Int,
+id: Long
+) {
+selcourse = course[position]
+}
+override fun onNothingSelected(parent: AdapterView<*>?) {
+selcourse += "Course is not selected "
+}
+}
+cancel.setOnClickListener {
+val i = Intent(applicationContext, MainActivity::class.java)
+30 startActivity(i)
+}
+submit.setOnClickListener{
+var all = "Welcome " + nm.text.toString() + "\n"
+val selectgen = rdgen.checkedRadioButtonId
+var g= findViewById<RadioButton>(selectgen)
+all += "You are " + g.text.toString()
+var languages ="\nLanguages Known:"
+if (chkeng.isChecked) {
+languages += " English" }
+if (chkmar.isChecked) {
+languages += " Marathi" }
+if (chkhin.isChecked) {
+languages += " Hindi" }
+all += languages + "\n" + "Selected Course is " + selcourse
+data.text = all
+}
+}
+}
+31 32 Practical No. 6
+Aim :- Demonstrate List View Layout
+Step 1: Create ListView in activity_listviewdemo.xml layout file.
+Step 2: Creating list items in a separate strings.xml file and added it on ArrayAdapter class:
+<resources>
+<string name="app_name">LayoutDemo</string>
+<string-array name="array_technology">
+<item>Android</item>
+<item>Java</item>
+<item>Php</item>
+<item>Hadoop</item>
+<item>Sap</item>
+<item>Python</item>
+<item>Ajax</item>
+<item>C++</item>
+</string-array>
+</resources>
+Step 3: Add the following code in the listviewdemo.kt class file.
+33 34 35 Practical No. 7
+Aim :- Demonstrating the different types of Menus.
+A) Pop-Up Menu
+Step 1 : Create New Project to implement Pop-up Menu
+Go to File → New→ New Project → select Empty activity → Next → Set
+Name for your project as MenuDemo and click on Finish
+Step 2 : Add following code in activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+tools:context=".MainActivity">
+<Button
+android:id="@+id/btnclick"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content”
+android:text="Click Me"
+android:textSize="24sp"
+app:layout_constraintBottom_toBottomOf="parent"
+app:layout_constraintEnd_toEndOf="parent"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
+Step 3 : Create Menu Directory and Menu File
+• First Create Menu Directory
+36 Go to app → res →right-click →New → Android Resource Directory → set directory name as Menu and
+resource type as menu →Ok
+• Now create pop-up menu file inside this directory.
+Go to app → res →menu →right-click →New → Menu Resource File → set name as popupmenu.xml
+→OK
+• Add Menu items inside this popup-menu.xml file
+Step 4 : Add following code MainActivity.kt file
+package com.example.menudemo
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.widget.Button
+import android.widget.PopupMenu
+import android.widget.Toast
+class MainActivity : AppCompatActivity() {
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+setContentView(R.layout.activity_main)
+val click = findViewById<Button>(R.id.btnclick)
+click.setOnClickListener {
+37 val popupMenu = PopupMenu(this,click)
+popupMenu.menuInflater.inflate(R.menu.pupup_menu,popupMenu.menu)
+popupMenu.setOnMenuItemClickListener{menuItem ->
+Toast.makeText(this,"You Clicked " + menuItem.title,Toast.LENGTH_SHORT).show()
+true
+}
+popupMenu.show()
+}
+}
+}
+38 39 B) Context Menu
+Step 1 : Add New Activity to implement Context Menu
+Go to app → New→ Activity → select Empty activity → Set Name as context_menu →OK
+Step 2 : Add following code in activity_context_menu.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical"
+tools:context=".context_menu">
+<TextView
+android:id="@+id/textView"
+android:layout_width="match_parent"
+android:layout_height="50dp"
+android:paddingVertical="10dp"
+android:textAlignment="center"
+android:textSize="16sp"
+android:background="#ADADAE"
+android:text="@string/description"
+android:textColor="@color/black"
+android:textStyle="bold" />
+<ListView
+android:id="@+id/listview"
+android:layout_width="match_parent"
+android:layout_height="match_parent" />
+</LinearLayout>
+40 Step 3 : Add following line strings.xml
+<resources>
+<string name="app_name">MenuDemo</string>
+<string name="description">Long press on List Item to Open Context Menu</string>
+</resources>
+Step 4 : Add following code context_menu.kt file
+package com.example.menudemo
+import android.graphics.Color
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.ContextMenu
+import android.view.MenuItem
+import android.view.View
+import android.widget.*
+import android.widget.AdapterView.AdapterContextMenuInfo
+class context_menu : AppCompatActivity() {
+lateinit var array : Array<String>
+lateinit var relativeLayout : RelativeLayout
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+setContentView(R.layout.activity_context_menu)
+val listview = findViewById<ListView>(R.id.listview)
+array =
+arrayOf("Siddhi","Sneha","Manasi","Neha","Pooja","Shriya","Maya","Riya","Khushi","Sa
+nika","Samata","Isha","Aparna","Sonal")
+val adapter =
+ArrayAdapter(this@context_menu,android.R.layout.simple_list_item_1,array)
+listview.adapter =adapter
+registerForContextMenu(listview)
+41 }
+override fun onCreateContextMenu(
+menu: ContextMenu,
+v: View,
+menuInfo: ContextMenu.ContextMenuInfo
+) {
+super.onCreateContextMenu(menu, v, menuInfo)
+menu.setHeaderTitle("Select Option")
+menu.add(0,v.id,0,"Call")
+menu.add(0,v.id,1,"SMS")
+menu.add(0,v.id,2,"Email")
+menu.add(0,v.id,3,"WhatsApp")
+}
+override fun onContextItemSelected(item: MenuItem): Boolean {
+val selectedItemOrder = item!!.order
+val selectedItemTitle = item.title
+val info = item.menuInfo as AdapterContextMenuInfo
+val listposition = info.position
+val name = array[listposition]
+Toast.makeText(this," $selectedItemTitle $name" ,Toast.LENGTH_LONG).show()
+return true
+}
+}
+42 43 C) Option Menu
+Step 1 : Add New Activity to implement Options Menu
+Go to app → New→ Activity → select Empty activity → Set Name as options_menu →OK
+Step 2 : Create vector assets for icons of items in menu options
+Go to app →res → drawable → right-click → Vector Asset → Click on Clip art →search for
+image → OK
+Adding four images in drawble folder
+Step 3 : Create Menu Directory and Menu File
+• First Create Menu Directory
+Go to app → res →right-click →New → Android Resource Directory → set directory name as
+Menu and resource type as menu →Ok
+• Now create menu file inside this directory.
+Go to app → res →menu →right-click →New → Menu Resource File → set name as menu.xml
+→OK
+• Add Menu items inside this menu.xml file
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto">
+<item
+android:id="@+id/overflowmenu"
+android:title=""
+android:icon="@drawable/baseline_more_vert_24"
+app:showAsAction="always">
+44 <menu>
+<item
+android:id="@+id/settings"
+android:title="Settings"
+android:icon="@drawable/baseline_settings_24"
+app:showAsAction="never"/>
+<item
+android:id="@+id/share"
+android:title="Share"
+android:icon="@drawable/baseline_share_24"
+app:showAsAction="never"/>
+<item
+android:id="@+id/exit"
+android:title="Exit"
+android:icon="@drawable/baseline_exit_to_app_24"
+app:showAsAction="never"/>
+</menu>
+</item>
+</menu>
+Step 4 : Add following code in options_menu.kt file
+package com.example.menudemo
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import android.widget.Toast
+class options_menu : AppCompatActivity() {
+override fun onCreate(savedInstanceState: Bundle?) {
+45 super.onCreate(savedInstanceState)
+setContentView(R.layout.activity_options_menu)
+}
+override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+menuInflater.inflate(R.menu.menu,menu)
+return super.onCreateOptionsMenu(menu)
+}
+override fun onOptionsItemSelected(item: MenuItem): Boolean {
+when(item.itemId){
+R.id.settings -> Toast.makeText(this,"Settings Selected",Toast.LENGTH_SHORT).show()
+R.id.share -> Toast.makeText(this,"Share Selected",Toast.LENGTH_SHORT).show()
+R.id.exit -> Toast.makeText(this,"Exit Selected",Toast.LENGTH_SHORT).show()
+}
+return super.onOptionsItemSelected(item)
+}
+}
+46 47 Practical No. 9
+Aim: To implement Audio Playback functionality in an Android application using the
+MediaPlayer
+// Kotlin code
+package com.example.audioplayerlucy
+import android.media.MediaPlayer
+import android.os.Bundle
+import android.widget.*
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+class MainActivity : AppCompatActivity() {
+private lateinit var mediaPlayer: MediaPlayer
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+enableEdgeToEdge()
+setContentView(R.layout.activity_main)
+val btnPlay = findViewById<Button>(R.id.btnPlay)
+val btnPause = findViewById<Button>(R.id.btnPause)
+val btnStop = findViewById<Button>(R.id.btnStop)
+mediaPlayer = MediaPlayer.create(this, R.raw.lucifer)
+btnPlay.setOnClickListener {
+if (!mediaPlayer.isPlaying) {
+mediaPlayer.start()
+}
+}
+btnPause.setOnClickListener {
+if (mediaPlayer.isPlaying) {
+mediaPlayer.pause()
+}
+}
+btnStop.setOnClickListener {
+if (mediaPlayer.isPlaying) {
+mediaPlayer.stop()
+mediaPlayer.prepare()
+}
+}
+}
+override fun onDestroy() {
+48 super.onDestroy()
+mediaPlayer.release()
+}
+}
+//XML Code
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/main"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical"
+tools:context=".MainActivity">
+<Button
+android:id="@+id/btnPlay"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="200dp"
+android:text="PLAY" />
+<Button
+android:id="@+id/btnPause"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:text="PAUSE" />
+<Button
+android:id="@+id/btnStop"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:text="STOP" />
+</LinearLayout>
+49 50 Practical No. 8
+Aim:- To implement data storage in an Android application using SharedPreferences in
+Kotlin and XML to save and retrieve user data
+//Kotlin Code
+package com.example.sharedpref
+import android.content.Context
+import android.os.Bundle
+import android.widget.*
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+class MainActivity : AppCompatActivity() {
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+enableEdgeToEdge()
+setContentView(R.layout.activity_main)
+val etName = findViewById<EditText>(R.id.etName)
+val btnSave = findViewById<Button>(R.id.btnSave)
+val btnLoad = findViewById<Button>(R.id.btnLoad)
+val sharedPref = getSharedPreferences("MyPref", Context.MODE_PRIVATE)
+btnSave.setOnClickListener {
+val editor = sharedPref.edit()
+editor.putString("username",etName.text.toString())
+editor.apply()
+}
+btnLoad.setOnClickListener {
+val name = sharedPref.getString("username","")
+etName.setText(name)
+}
+}
+}
+51 //XML Code
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/main"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical"
+tools:context=".MainActivity">
+<EditText
+android:id="@+id/etName"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_margin="125dp"
+android:hint="Enter Your Name:- " />
+<Button
+android:id="@+id/btnSave"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:text=" SAVE " />
+<Button
+android:id="@+id/btnLoad"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:text=" LOAD " />
+</LinearLayout>
+52 53 Practical No. 10
+Aim:- To develop an Android application that accesses the device camera to capture and
+display images
+//Manifest
+<uses-permission android:name="android.permission.CAMERA"/>
+//Kotlin code
+package com.example.cameralucy
+import android.Manifest
+import android.app.Activity
+import android.app.ComponentCaller
+import android.media.Image
+import android.os.Bundle
+import android.widget.*
+import android.content.*
+import android.content.pm.PackageManager
+import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.provider.MediaStore
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+class MainActivity : AppCompatActivity() {
+private val CAMERA_REQUEST = 100
+private val CAMERA_PERMISSION_CODE = 101
+private lateinit var imageView: ImageView
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+enableEdgeToEdge()
+setContentView(R.layout.activity_main)
+imageView = findViewById<ImageView>(R.id.camimg)
+val cambtn = findViewById<Button>(R.id.cambtn)
+cambtn.setOnClickListener {
+if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+54 == PackageManager.PERMISSION_GRANTED
+) {
+openCamera()
+} else {
+ActivityCompat.requestPermissions(
+this,
+arrayOf(Manifest.permission.CAMERA),
+CAMERA_PERMISSION_CODE
+)
+}
+}
+}
+private fun openCamera(){
+val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+// StartActivityForResult(intent,CAMERA_REQUEST)
+startActivityForResult(intent,CAMERA_REQUEST)
+}
+override fun onActivityResult(
+requestCode: Int,
+resultCode: Int,
+data: Intent?,
+caller: ComponentCaller
+) {
+super.onActivityResult(requestCode, resultCode, data, caller)
+if (requestCode == CAMERA_REQUEST && resultCode == Activity.RESULT_OK){
+val photo = data?.extras?.get("data") as Bitmap
+imageView.setImageBitmap(photo)
+}
+}
+}
+//XML code
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/main"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+tools:context=".MainActivity">
+55 <ImageView
+android:id="@+id/camimg"
+android:layout_width="410dp"
+android:layout_height="400dp"
+android:layout_marginTop="10dp"
+android:background="@color/black"
+android:scaleType="centerCrop" />
+<Button
+android:id="@+id/cambtn"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="500dp"
+android:text="Open Camera" />
+</RelativeLayout>
+56 57 Practical No. 11
+Aim:- To develop an Android application that accesses the device’s GPS location
+//Manifest
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+//Gradle
+dependencies {
+implementation("com.google.android.gms:play-services-location:21.0.1") //Add this line
+implementation(libs.androidx.core.ktx)
+implementation(libs.androidx.appcompat)
+implementation(libs.material)
+implementation(libs.androidx.activity)
+implementation(libs.androidx.constraintlayout)
+testImplementation(libs.junit)
+androidTestImplementation(libs.androidx.junit)
+androidTestImplementation(libs.androidx.espresso.core)
+}
+//Kotlin code
+package com.example.locationlucy
+import android.Manifest
+import android.content.ContentProviderClient
+import android.content.pm.PackageManager
+import android.location.Location
+import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+class MainActivity : AppCompatActivity() {
+private lateinit var fusedLocationProviderClient: FusedLocationProviderClient
+58 private lateinit var tvlocation: TextView
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+enableEdgeToEdge()
+setContentView(R.layout.activity_main)
+fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this)
+tvlocation = findViewById<TextView>(R.id.LocationTV)
+val btn = findViewById<Button>(R.id.LocationBTN)
+btn.setOnClickListener {
+checkPermissionGetLocation()
+}
+}
+private val requestPermission =
+registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
+if (isGranted) {
+getLocation()
+} else {
+tvlocation.text = "Permission Denied"
+}
+}
+fun checkPermissionGetLocation() {
+if (ContextCompat.checkSelfPermission(this,
+Manifest.permission.ACCESS_FINE_LOCATION)==
+PackageManager.PERMISSION_GRANTED) {
+getLocation()
+} else {
+requestPermission.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+}
+}
+fun getLocation() {
+fusedLocationProviderClient.lastLocation.addOnSuccessListener { location:Location ->
+location?. let {
+val lat=it.latitude
+val long=it.longitude
+tvlocation.text = "Lat: $lat\n Long $long"
+} ?: run {
+tvlocation.text = "Location not available"
+}
+}
+59 }
+}
+//XML code
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/main"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical"
+tools:context=".MainActivity">
+<TextView
+android:id="@+id/LocationTV"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginTop="100dp"
+android:text="Location Will Appear Here!"
+app:layout_constraintBottom_toBottomOf="parent"
+app:layout_constraintEnd_toEndOf="parent"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintTop_toTopOf="parent" />
+<Button
+android:id="@+id/LocationBTN"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Get Location"
+android:layout_marginTop="30dp"/>
+</LinearLayout>
+60 61 Practical No. 12
+​
+​​
+​
+​​
+​​
+​​
+62 }
+}
+}
+// UPDATE
+btnUpdate.setOnClickListener {
+val success = db.updateData(etId.text.toString(), etName.text.toString())
+Toast.makeText(this, "Updated: $success", Toast.LENGTH_SHORT).show()
+}
+// DELETE
+btnDelete.setOnClickListener {
+val success = db.deleteData(etId.text.toString())
+Toast.makeText(this, "Deleted: $success", Toast.LENGTH_SHORT).show()
+}
+}
+}
+//Database Helper
+package com.example.databasecrud
+import android.content.ContentValues
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+class DatabaseHelper(context: Context) :
+SQLiteOpenHelper(context, "StudentDB", null, 1) {
+override fun onCreate(db: SQLiteDatabase) {
+db.execSQL("CREATE TABLE students(id INTEGER PRIMARY KEY
+AUTOINCREMENT, name TEXT)")
+}
+override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+db.execSQL("DROP TABLE IF EXISTS students")
+onCreate(db)
+}
+fun insertData(name: String): Boolean {
+val db = writableDatabase
+val values = ContentValues()
+63 values.put("name", name)
+val result = db.insert("students", null, values)
+return result != -1L
+}
+fun getAllData() = readableDatabase.rawQuery("SELECT * FROM students", null)
+fun updateData(id: String, name: String): Boolean {
+val db = writableDatabase
+val values = ContentValues()
+values.put("name", name)
+val result = db.update("students", values, "id=?", arrayOf(id))
+return result > 0
+}
+fun deleteData(id: String): Boolean {
+val db = writableDatabase
+val result = db.delete("students", "id=?", arrayOf(id))
+return result > 0
+}
+}
+//XML code
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical"
+android:padding="20dp"
+tools:context=".MainActivity">
+<EditText
+android:id="@+id/etId"
+android:hint="ID"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"/>
+64 <EditText
+android:id="@+id/etName"
+android:hint="Name"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"/>
+<Button
+android:id="@+id/btnAdd"
+android:text="Add"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"/>
+<Button
+android:id="@+id/btnView"
+android:text="View"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"/>
+<Button
+android:id="@+id/btnUpdate"
+android:text="Update"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"/>
+<Button
+android:id="@+id/btnDelete"
+android:text="Delete"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"/>
+</LinearLayout>
+65 66 Practical No. 13
+Aim:- To implement background task scheduling in an Android application using
+JobScheduler
+//Manifest
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<service android:name=".MyJobService"
+android:permission="android.permission.BIND_JOB_SERVICE"
+android:exported="false" />
+//XML code
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/main"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical"
+android:gravity="center"
+tools:context=".MainActivity">
+<Button
+android:id="@+id/btnStartJob"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Start Background Job"/>
+</LinearLayout>
+//Kotlin code
+package com.example.jobscheduler
+import android.app.job.JobInfo
+67 import android.app.job.JobScheduler
+import android.content.ComponentName
+import android.os.Bundle
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+class MainActivity : AppCompatActivity() {
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+setContentView(R.layout.activity_main)
+val button: Button = findViewById(R.id.btnStartJob)
+button.setOnClickListener {
+scheduleJob()
+}
+}
+private fun scheduleJob() {
+val componentName = ComponentName(this, MyJobService::class.java)
+// val jobInfo = JobInfo.Builder(1,
+componentName).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY) // needs internet
+// .setPeriodic(15 * 60 * 1000) // 15 minutes (minimum allowed)
+// .setPersisted(true) // survive device reboot
+// .build()
+val jobInfo = JobInfo.Builder(1, componentName)
+.setMinimumLatency(1000) // wait 1 second
+.setOverrideDeadline(3000) // run within 3 seconds
+.build()
+val jobScheduler = getSystemService(JobScheduler::class.java)
+jobScheduler.schedule(jobInfo)
+}
+}
+//JobService
+package com.example.jobscheduler
+import android.app.job.JobParameters
+import android.app.job.JobService
+import android.media.Ringtone
+68 import android.media.RingtoneManager
+import android.util.Log
+class MyJobService : JobService() {
+private var ringtone: Ringtone? = null
+override fun onStartJob(params: JobParameters?): Boolean {
+// Log.d("JobScheduler", "Job Started!")
+// Do your background work here
+// Example: API call, database work, etc.
+val notificationUri =
+RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
+ringtone = RingtoneManager.getRingtone(applicationContext, notificationUri)
+ringtone?.play()
+return false // false = work finished
+}
+override fun onStopJob(params: JobParameters?): Boolean {
+// Log.d("JobScheduler", "Job Stopped!")
+ringtone?.stop()
+return true
+}
+}
+69
